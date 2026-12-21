@@ -1,0 +1,335 @@
+/* Add licensed Ogg TRIAL + PP Mori files in /fonts, then uncomment the @font-face rules below.
+@font-face { font-family: "Ogg"; src: url("fonts/Ogg-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "PP Mori"; src: url("fonts/PPMori-Regular.woff2") format("woff2"); font-display: swap; }
+*/
+
+:root {
+  --brand: #9a0809;
+  --canvas: #fff;
+  --white: #fff;
+  --ink: #000;
+  --link: #3f421d;
+  --nav-glass: rgba(255,255,255,.76);
+  --nav-glass-open: rgba(255,255,255,.94);
+  --display: "Ogg", "Playfair Display", Georgia, serif;
+  --body: "PP Mori", "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+  --ease-out: cubic-bezier(.16,1,.3,1);   /* long, soft landing */
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { max-width: 100%; margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font: 400 15px/1.5 var(--body); }
+a { color: var(--link); text-decoration: none; }
+section[id] { scroll-margin-top: 84px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 10; padding: 10px; background: var(--white); color: var(--brand); }
+.skip-link:focus { left: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; z-index: 10;
+  width: 100%; min-height: 64px; padding: 0 5.8vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
+  backdrop-filter: blur(28px) saturate(120%);
+}
+.wordmark { font: 500 22px/1 var(--display); letter-spacing: .04em; }
+.site-header .wordmark { display: flex; align-items: center; gap: 9px; color: var(--brand); }
+.brand-mark { width: 27px; height: 27px; object-fit: contain; }
+
+.site-nav { display: flex; align-items: center; gap: 30px; color: var(--brand); font-size: 15px; letter-spacing: .01em; }
+.site-nav a { color: var(--brand); }
+/* Underline draws in from the left on hover. */
+.site-nav > a {
+  opacity: .82; padding-bottom: 4px; border-bottom: 1px solid transparent;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat border-box;
+  transition: background-size .5s var(--ease-out), opacity .3s ease;
+}
+.site-nav > a:hover { opacity: 1; background-size: 100% 1px; }
+/* Booking link fills from the bottom on hover. */
+.site-nav .nav-booking {
+  display: block; padding: 6px 10px 4px; border: 0;
+  background: linear-gradient(var(--brand), var(--brand)) left bottom / 100% 0 no-repeat;
+  transition: background-size .5s var(--ease-out), color .35s ease;
+}
+.site-nav .nav-booking:hover { background-size: 100% 100%; color: var(--white); }
+
+.menu-toggle { display: none; }
+
+/* ---------- Shared pieces ---------- */
+.section-label { margin: 0 0 22px; color: var(--brand); font: 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+.intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2 {
+  margin: 0; font: 500 clamp(48px,4.5vw,68px)/1.02 var(--display); letter-spacing: -.052em;
+}
+
+/* Text-link treatment for the calls to action. */
+.text-link, .about-link, .button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 8px; border-bottom: 1px solid currentColor;
+  color: var(--link); font: 400 13px/1.25 var(--body); letter-spacing: 0;
+  background: linear-gradient(var(--link), var(--link)) left bottom / 100% 0 no-repeat;
+  transition: background-size .55s var(--ease-out), color .35s ease, border-color .35s ease;
+}
+.text-link span, .about-link span, .button span { font-size: 16px; line-height: 1; transition: translate .55s var(--ease-out); }
+.text-link:hover, .about-link:hover, .button:hover { background-size: 100% 100%; border-color: var(--link); color: var(--white); }
+.text-link:hover span { translate: 0 3px; }
+.about-link:hover span, .button:hover span { translate: 2px -2px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 55px 5.8vw; }
+.hero-image { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; background: url("assets/hero-yoga-class.jpg") 60% 62% / cover; }
+.hero-copy { position: relative; max-width: 45%; padding: 35px 0; }
+.hero h1 { margin: 0 0 27px; color: var(--brand); font: 500 clamp(48px,4.8vw,82px)/.94 var(--display); letter-spacing: -.055em; }
+.hero h1 em { font-style: normal; }
+.hero-intro { max-width: 292px; margin: clamp(36px,4vh,64px) 0 34px; line-height: 1.65; }
+.hero .text-link { margin-top: clamp(50px,7vh,110px); }
+
+/* ---------- 01 About me ---------- */
+.intro { padding: 126px 8.5vw; }
+.section-meta { margin-bottom: 48px; }
+.section-meta .section-label { margin-bottom: 14px; }
+.intro-content { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: start; gap: clamp(56px,8vw,140px); max-width: 1240px; margin: 0 auto; }
+.intro h2 { max-width: 520px; }
+.intro-heading .about-link { margin-top: 64px; }
+.intro-note { max-width: 680px; }
+.intro-note p { max-width: 650px; margin: 0 0 30px; font-size: 17px; line-height: 1.75; }
+.about-photo { display: block; width: min(100%,320px); aspect-ratio: 3 / 4; object-fit: cover; }
+.about-photo-desktop { margin-top: 46px; }
+.about-photo-mobile { display: none; }
+
+/* ---------- 02 Ways to practice ---------- */
+.practice { padding: 155px 8.5vw 0; }
+.practice-heading .section-label { margin: 9px 0 22px; }
+.offerings { margin-top: 83px; border-top: 1px solid rgba(63,66,29,.35); }
+.offering { min-height: 158px; padding: 26px 0; border-bottom: 1px solid rgba(63,66,29,.35); display: grid; grid-template-columns: 10% 30% 1fr 24%; column-gap: 20px; }
+.offering-number { font: 10px var(--mono); }
+.offering h3 { margin: 0; font: 500 37px/1 var(--display); letter-spacing: -.04em; }
+.offering > p:not(.offering-number) { max-width: 290px; margin: 0; line-height: 1.62; }
+.offering-detail { font: 10px var(--mono); opacity: .68; text-align: right; }
+.pricing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 40px; margin-top: 72px; }
+.price { padding: 26px 0 0; border-top: 1px solid rgba(63,66,29,.35); }
+.price-format { margin: 0 0 18px; color: var(--brand); font: 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.price-amount { margin: 0; font: 500 52px/1 var(--display); letter-spacing: -.04em; }
+.price-amount span { margin-left: 12px; font: 11px var(--mono); letter-spacing: .04em; opacity: .68; }
+
+/* ---------- 03 The ritual ---------- */
+.ritual { padding: 160px 8.5vw; }
+.ritual .section-label { margin-bottom: 48px; }
+.ritual-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.85fr); gap: 10vw; max-width: 1240px; margin: 0 auto; }
+.ritual h2 { max-width: 510px; margin-bottom: 31px; }
+.ritual-content > div > p { max-width: 340px; margin: 0 0 28px; font-size: 15px; line-height: 1.7; }
+.ritual-list { list-style: none; margin: 5px 0 0; padding: 0; border-top: 1px solid rgba(63,66,29,.26); }
+.ritual-list li { padding: 19px 0; border-bottom: 1px solid rgba(63,66,29,.26); font: 500 21px var(--display); }
+.ritual-list span { display: inline-block; width: 57px; color: var(--brand); font: 10px var(--mono); vertical-align: middle; }
+
+/* ---------- 04 Begin here ---------- */
+.join { position: relative; min-height: 720px; padding: 151px 8.5vw; }
+.join > * { position: relative; z-index: 1; }
+.join h2 { margin-bottom: 31px; }
+.join-copy { max-width: 345px; margin: 0 0 30px; font-size: 15px; line-height: 1.7; }
+.join-photo { position: absolute; top: 50%; right: 8.5vw; display: block; width: min(34vw,510px); height: auto; transform: translateY(-50%); }
+
+/* ---------- 05 Follow along / contact ---------- */
+.instagram { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 121px 8.5vw; }
+.follow-copy { max-width: 520px; margin: 27px 0 0; font-size: 15px; line-height: 1.7; }
+.social-contact { min-width: min(100%,395px); }
+.instagram-link, .contact-link { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 0 0 18px; border-bottom: 1px solid rgba(0,0,0,.4); color: var(--link); }
+.instagram-link span, .contact-link span { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.instagram-link strong, .contact-link strong { font: 500 clamp(25px,2vw,32px)/1 var(--display); letter-spacing: -.035em; }
+.instagram-link i, .contact-link i { grid-column: 2; grid-row: 1 / 3; align-self: center; font: clamp(24px,2vw,30px)/1 var(--display); transition: translate .55s var(--ease-out); }
+.instagram-link:hover i, .contact-link:hover i { translate: 4px -4px; }
+.contact-detail { padding-top: 28px; }
+
+/* ---------- 06 FAQ ---------- */
+.faq { display: grid; grid-template-columns: 42% 1fr; gap: 60px; padding: 132px 8.5vw 148px; }
+.faq-list { border-top: 1px solid rgba(63,66,29,.3); }
+.faq details { border-bottom: 1px solid rgba(63,66,29,.3); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 22px 0; cursor: pointer; list-style: none; font: 400 16px/1.5 var(--body); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary { transition: color .3s ease; }
+.faq summary:hover { color: var(--brand); }
+.faq summary span { color: var(--brand); font: 300 24px/1 var(--body); transition: rotate .5s var(--ease-out); }
+.faq details[open]:not([data-state="closing"]) summary span { rotate: 45deg; }
+.faq details p { max-width: 540px; margin: 0; padding: 0 44px 24px 0; line-height: 1.7; }
+.faq details p a { border-bottom: 1px solid currentColor; }
+.faq details p a:hover { color: var(--brand); }
+
+/* ---------- Footer ---------- */
+.site-footer { display: flex; justify-content: space-between; align-items: center; padding: 31px 5.8vw; border-top: 1px solid rgba(63,66,29,.18); font-size: 10px; }
+.site-footer p { margin: 0; }
+.site-footer > a:last-child { border-bottom: 1px solid currentColor; }
+
+/* ---------- Scroll reveal ---------- */
+/*
+  `.motion` is set in the <head> (skipped when the visitor asks for reduced motion),
+  so things start hidden from the very first paint. script.js adds `.is-visible`
+  as each piece scrolls into view, with a small --delay so groups arrive in sequence.
+  Everything moves the same way: up, slowly, with a soft landing.
+*/
+
+/* Hidden until revealed */
+.motion :is(.section-label, .hero-intro, .hero .text-link, .intro-heading .about-link, .intro-note p,
+            .offering, .price, .ritual-content > div > p, .ritual-list li, .join-copy, .join .button,
+            .follow-copy, .instagram-link, .contact-detail, .faq details):not(.is-visible) { opacity: 0; }
+.motion :is(.hero-image, .about-photo, .join-photo):not(.is-visible) { clip-path: inset(100% 0 0 0); }
+.motion :is(.hero h1, .intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2):not(.split) { opacity: 0; }
+
+/* Divider lines draw in from the left */
+.motion :is(.offerings, .offering, .price) { --rule: rgba(63,66,29,.35); }
+.motion :is(.ritual-list, .ritual-list li) { --rule: rgba(63,66,29,.26); }
+.motion :is(.faq-list, .faq details) { --rule: rgba(63,66,29,.3); }
+.motion :is(.offerings, .price, .ritual-list, .faq-list) {
+  border-top-color: transparent;
+  background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px no-repeat border-box;
+}
+.motion :is(.offering, .ritual-list li, .faq details) {
+  border-bottom-color: transparent;
+  background: linear-gradient(var(--rule), var(--rule)) left bottom / 100% 1px no-repeat border-box;
+}
+.motion :is(.offerings, .price, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details):not(.is-visible) { background-size: 0 1px; }
+
+/* Headings rise word by word from behind a mask */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .08em .26em; margin: -.14em -.08em -.26em; }
+.split .wi { display: inline-block; }
+.motion .split:not(.is-visible) .wi { translate: 0 1.5em; }
+.split { --word-step: 45ms; }
+.hero h1.split { --word-step: 80ms; }
+
+/* The reveals */
+@keyframes rv-fade { from { opacity: 0; } }
+@keyframes rv-rise { from { translate: 0 26px; } }
+@keyframes rv-word { from { translate: 0 1.5em; } }
+@keyframes rv-clip { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rv-settle { from { scale: 1.08; } }
+@keyframes rv-draw { from { background-size: 0 1px; } }
+
+.rv-up.is-visible { animation: rv-fade 1s var(--ease-soft) var(--delay, 0ms) backwards, rv-rise 1.4s var(--ease-out) var(--delay, 0ms) backwards; }
+.rv-image.is-visible { animation: rv-clip 1.5s var(--ease-out) var(--delay, 0ms) backwards, rv-settle 2.4s var(--ease-out) var(--delay, 0ms) backwards; }
+.rv-rule.is-visible { animation: rv-draw 1.8s var(--ease-out) var(--delay, 0ms) backwards; }
+.rv-up.rv-rule.is-visible {
+  animation: rv-fade 1s var(--ease-soft) var(--delay, 0ms) backwards,
+             rv-rise 1.4s var(--ease-out) var(--delay, 0ms) backwards,
+             rv-draw 1.8s var(--ease-out) calc(var(--delay, 0ms) + 120ms) backwards;
+}
+.split.is-visible .wi { animation: rv-word 1.3s var(--ease-out) calc(var(--delay, 0ms) + var(--i, 0) * var(--word-step)) backwards; }
+
+/* Header settles in on first load */
+@keyframes rv-header { from { opacity: 0; translate: 0 -10px; } }
+.motion .site-header { animation: rv-header 1s var(--ease-out) .1s backwards; }
+
+/* Visitors who ask for less motion get a still page: no reveals (no `.motion`), no drifting or spinning. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-nav > a, .site-nav .nav-booking { translate: none !important; }
+  .menu-toggle::after, .faq summary span,
+  .text-link span, .about-link span, .button span,
+  .instagram-link i, .contact-link i { transition: none !important; }
+}
+
+/* ---------- Desktop only ---------- */
+@media (min-width: 761px) {
+  .site-nav { position: absolute; inset: 0; justify-content: center; pointer-events: none; }
+  .site-nav a { pointer-events: auto; }
+  .site-nav .nav-booking { position: absolute; right: 5.8vw; }
+  .practice-heading h2 { white-space: nowrap; }
+  .offering { align-items: center; }
+  .offering > p:not(.offering-number) { justify-self: center; text-align: center; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; line-height: 1.65; }
+  body.menu-open { overflow: hidden; }
+
+  /* Header and full-screen menu */
+  .site-header { height: 64px; padding: 0 18px; transition: background .24s ease; }
+  .site-header.menu-open { background: var(--nav-glass-open); }
+  .wordmark { font-size: 20px; }
+  .brand-mark { width: 24px; height: 24px; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; height: 34px; padding: 0; border: 0; background: none; color: var(--ink); }
+  /* The + turns into × by rotating a quarter-turn-and-a-half. */
+  .menu-toggle::after { content: "+"; font: 300 31px/1 var(--display); letter-spacing: 0; transition: rotate .55s var(--ease-out); }
+  .menu-toggle[aria-expanded="true"]::after { rotate: 135deg; }
+  .site-nav {
+    position: fixed; top: 64px; right: 0; bottom: 0; left: 0;
+    height: calc(100dvh - 64px); padding: 38px 22px;
+    flex-direction: column; align-items: flex-end; justify-content: center; gap: 26px;
+    overflow-x: hidden; overflow-y: auto; text-align: right;
+    background: var(--nav-glass-open);
+    -webkit-backdrop-filter: blur(28px) saturate(120%);
+    backdrop-filter: blur(28px) saturate(120%);
+    visibility: hidden; opacity: 0; pointer-events: none;
+    transition: visibility 0s linear .35s, opacity .35s ease-out;
+  }
+  .site-nav.open { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }
+  /* Links drift up one after another as the menu opens. */
+  .site-nav > a,
+  .site-nav .nav-booking { width: max-content; font-size: 17px; translate: 0 18px; transition: translate .7s var(--ease-out), background-size .5s var(--ease-out), opacity .3s ease, color .35s ease; }
+  .site-nav.open > a { translate: 0 0; }
+  .site-nav.open > a:nth-child(2) { transition-delay: 50ms, 0s, 0s, 0s; }
+  .site-nav.open > a:nth-child(3) { transition-delay: 100ms, 0s, 0s, 0s; }
+  .site-nav.open > a:nth-child(4) { transition-delay: 150ms, 0s, 0s, 0s; }
+  .site-nav.open > a:nth-child(5) { transition-delay: 200ms, 0s, 0s, 0s; }
+
+  /* Hero: image on top, copy below, all within the first screen */
+  .hero { min-height: 0; flex-direction: column; align-items: stretch; padding: 64px 22px 0; }
+  .hero-image { position: relative; top: auto; right: auto; bottom: auto; width: calc(100% + 44px); aspect-ratio: 4 / 3; margin: 0 -22px; background-position: center; }
+  .hero-copy { max-width: 100%; padding: 34px 0 48px; }
+  .hero h1 { margin-bottom: 42px; font-size: clamp(40px,10.2vw,48px); line-height: .98; letter-spacing: -.052em; }
+  .hero-intro { max-width: 310px; margin: 0 0 18px; font-size: 15px; }
+  .hero .text-link { margin-top: 32px; }
+
+  /* Shared type scale */
+  .section-label { margin-bottom: 32px; font-size: 10px; letter-spacing: .11em; }
+  .intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2 { font-size: clamp(40px,10.7vw,48px); line-height: 1.03; letter-spacing: -.048em; }
+
+  .intro { padding: 88px 22px; }
+  .section-meta { margin-bottom: 30px; }
+  .section-meta .section-label { margin-bottom: 12px; }
+  .intro-content { display: block; }
+  .intro h2 { max-width: 100%; }
+  .intro-note { margin-top: 38px; }
+  .intro-note p { font-size: 16px; line-height: 1.7; }
+  .about-photo-desktop { display: none; }
+  .about-photo-mobile { display: block; width: min(100%,330px); margin: 14px 0 0 auto; }
+
+  .practice { padding: 88px 22px 0; }
+  .practice-heading .section-label { margin: 30px 0; }
+  .offerings { margin-top: 58px; }
+  .offering { min-height: 0; padding: 23px 0; grid-template-columns: 35px 1fr; gap: 14px; }
+  .offering h3 { font-size: 27px; line-height: 1.05; }
+  .offering > p:not(.offering-number) { grid-column: 2; margin-top: 8px; font-size: 15px; line-height: 1.6; }
+  .offering-detail { grid-column: 2; margin-top: 8px; font-size: 15px; line-height: 1.6; text-align: left; }
+  .pricing { grid-template-columns: 1fr; row-gap: 28px; margin-top: 52px; }
+  .price-format { font-size: 10px; letter-spacing: .11em; }
+  .price-amount { font-size: 44px; }
+
+  .ritual { padding: 90px 22px; }
+  .ritual .section-label { margin-bottom: 30px; }
+  .ritual-content { display: block; }
+  .ritual-content > div > p { margin-bottom: 47px; font-size: 16px; }
+  .ritual-list li { font-size: 15px; }
+
+  .join { min-height: 0; padding: 93px 22px; }
+  .join-copy { font-size: 16px; }
+  .join-photo { position: relative; top: auto; right: auto; width: 72%; max-width: 290px; margin: 46px 0 0 auto; transform: none; }
+
+  .instagram { display: block; padding: 87px 22px; }
+  .follow-copy { font-size: 16px; }
+  .instagram-link { margin-top: 55px; }
+
+  .faq { display: block; padding: 88px 22px; }
+  .faq-list { margin-top: 50px; }
+  .faq summary { font-size: 18px; line-height: 1.35; }
+  .faq details p { padding-right: 0; font-size: 16px; }
+
+  .site-footer { display: grid; grid-template-columns: 1fr auto; gap: 23px; padding: 24px 22px; }
+  .site-footer p { grid-column: 1 / -1; grid-row: 2; }
+  .site-footer > a:last-child { justify-self: end; }
+}
