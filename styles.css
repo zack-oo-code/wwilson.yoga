@@ -112,8 +112,7 @@ section[id] { scroll-margin-top: 84px; }
 .offering h3 { margin: 0; font: 500 37px/1 var(--display); letter-spacing: -.04em; }
 .offering > p:not(.offering-number) { max-width: 290px; margin: 0; line-height: 1.62; }
 .offering-detail { font: 10px var(--mono); opacity: .68; text-align: right; }
-.pricing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 40px; margin-top: 72px; }
-.price { padding: 26px 0 0; border-top: 1px solid rgba(63,66,29,.35); }
+.pricing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 40px; margin-top: 56px; }
 .price-format { margin: 0 0 18px; color: var(--brand); font: 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .price-amount { margin: 0; font: 500 52px/1 var(--display); letter-spacing: -.04em; }
 .price-amount span { margin-left: 12px; font: 11px var(--mono); letter-spacing: .04em; opacity: .68; }
@@ -181,10 +180,10 @@ section[id] { scroll-margin-top: 84px; }
 .motion :is(.hero h1, .intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2):not(.split) { opacity: 0; }
 
 /* Divider lines draw in from the left */
-.motion :is(.offerings, .offering, .price) { --rule: rgba(63,66,29,.35); }
+.motion :is(.offerings, .offering) { --rule: rgba(63,66,29,.35); }
 .motion :is(.ritual-list, .ritual-list li) { --rule: rgba(63,66,29,.26); }
 .motion :is(.faq-list, .faq details) { --rule: rgba(63,66,29,.3); }
-.motion :is(.offerings, .price, .ritual-list, .faq-list) {
+.motion :is(.offerings, .ritual-list, .faq-list) {
   border-top-color: transparent;
   background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px no-repeat border-box;
 }
@@ -192,7 +191,7 @@ section[id] { scroll-margin-top: 84px; }
   border-bottom-color: transparent;
   background: linear-gradient(var(--rule), var(--rule)) left bottom / 100% 1px no-repeat border-box;
 }
-.motion :is(.offerings, .price, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details):not(.is-visible) { background-size: 0 1px; }
+.motion :is(.offerings, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details):not(.is-visible) { background-size: 0 1px; }
 
 /* Headings rise word by word from behind a mask */
 .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .08em .26em; margin: -.14em -.08em -.26em; }
@@ -306,7 +305,7 @@ section[id] { scroll-margin-top: 84px; }
   .offering h3 { font-size: 27px; line-height: 1.05; }
   .offering > p:not(.offering-number) { grid-column: 2; margin-top: 8px; font-size: 15px; line-height: 1.6; }
   .offering-detail { grid-column: 2; margin-top: 8px; font-size: 15px; line-height: 1.6; text-align: left; }
-  .pricing { grid-template-columns: 1fr; row-gap: 28px; margin-top: 52px; }
+  .pricing { grid-template-columns: 1fr; row-gap: 32px; margin-top: 44px; }
   .price-format { font-size: 10px; letter-spacing: .11em; }
   .price-amount { font-size: 44px; }
 

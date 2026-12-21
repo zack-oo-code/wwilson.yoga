@@ -78,7 +78,7 @@ const REVEAL = {
     + '.offering, .price, .ritual-content > div > p, .ritual-list li, .join-copy, .join .button, '
     + '.follow-copy, .instagram-link, .contact-detail, .faq details',
   image: '.hero-image, .about-photo, .join-photo',
-  rule: '.offerings, .price, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details',
+  rule: '.offerings, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details',
   words: '.hero h1, .intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2',
 };
 
