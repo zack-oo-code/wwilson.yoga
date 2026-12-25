@@ -47,6 +47,11 @@ Prices appear in three places; change all three together:
 
 - As you scroll, headings rise word by word, photos unfold from the bottom, and everything else fades up. Items that arrive together come in one after another.
 - "New to yoga?" cards turn over when tapped; the class cards highlight when tapped and update the booking button.
+- The hero card rises in on load and the hero photo slowly breathes (zooms in and out). The three photos drift a little slower than the page as you scroll.
+- The "New to yoga?" cards each peek once when they come into view, so it's clear they turn over.
+- In the price switch the olive highlight slides between the two options, and the card prices count from one price to the other.
+- The chosen class card lifts slightly; the "Let's meet" button in "Begin here" gives off a soft halo every few seconds.
+- These extras are in the "Extra motion" block at the end of `styles.css` and the last two parts of `script.js`.
 - The list of what animates is kept in two places that must match: the first rules under "Scroll reveals" in `styles.css` and `REVEAL` at the top of the scroll-reveal part of `script.js`. To animate something new, add its selector to both.
 - Visitors whose device is set to reduce motion see the page without animation.
 - If `script.js` ever fails to load, the page shows everything after 2.5 seconds, so it is never left blank.

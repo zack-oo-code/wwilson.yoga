@@ -104,7 +104,13 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
   background: var(--red); color: var(--white); cursor: pointer; transition: scale .45s var(--ease-out);
 }
 .menu-button:hover { scale: 1.07; }
-.menu-button::after { content: "+"; font: 300 30px/1 var(--sans); transition: rotate .6s var(--ease-out); }
+.menu-button { transition: scale .45s var(--ease-out), background-color .3s ease, color .3s ease; }
+body:not(.menu-open) .bar.on-dark .menu-button { background: var(--white); color: var(--red); }
+.menu-button::after {
+  content: ""; width: 14px; height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: rotate .6s var(--ease-out);
+}
 .menu-button[aria-expanded="true"]::after { rotate: 135deg; }
 
 /* ---------- Menu: a contents page ---------- */
@@ -114,14 +120,20 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
   visibility: hidden; opacity: 0; transition: visibility 0s linear .45s, opacity .45s ease;
 }
 .menu.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+/* Frosted glass: the page shows softly through the open menu */
+.menu { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%); }
 .menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .menu li a {
   display: flex; align-items: baseline; gap: 18px; color: var(--olive); text-decoration: none;
-  font: 500 clamp(36px,10vw,64px)/1.15 var(--display); letter-spacing: -.03em;
+  font: 500 clamp(28px,7vw,44px)/1.2 var(--display); letter-spacing: -.03em;
   translate: 0 24px; opacity: 0; transition: translate .7s var(--ease-out), opacity .45s ease, color .25s ease;
 }
 .menu li a i { width: 1.6em; flex: none; font: italic 400 .36em/1 var(--sans); letter-spacing: 0; }
-.menu li a:hover { color: var(--red); }
+.menu li a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: transparent; transition: text-decoration-color .25s ease; }
+.menu li a:is(:hover, :active, :focus-visible) { color: var(--olive); }
+.menu li a:is(:hover, :active, :focus-visible) span { text-decoration-color: var(--olive); }
+.menu li a { -webkit-tap-highlight-color: transparent; }
+.menu li a:focus-visible { outline-color: var(--olive); }
 .menu.open li a { translate: 0 0; opacity: 1; }
 .menu.open li:nth-child(2) a { transition-delay: 60ms; }
 .menu.open li:nth-child(3) a { transition-delay: 120ms; }
@@ -131,20 +143,29 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 /* ---------- Title slide ---------- */
 .hero { padding-top: 72px; padding-bottom: 20px; }
 .hero-card { display: grid; gap: 28px; max-width: 1240px; margin: 0 auto; padding: 32px 22px 22px; background: var(--white); }
-.hero h1 { white-space: nowrap; color: var(--red); font-size: clamp(30px,8.6vw,64px); line-height: 1.02; letter-spacing: -.035em; }
+.hero h1 { white-space: nowrap; color: var(--red); font-size: clamp(26px,7.2vw,48px); line-height: 1.02; letter-spacing: -.035em; }
 .hero h1 em { font-style: normal; }
 .hero-foot { display: grid; gap: 22px; margin-top: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; font-size: 15px; }
 .hero-actions .btn { height: 42px; padding: 0 18px; font-size: 15px; }
 .hero-foot > .caption { font-size: 15px; }
-.hero-photo { margin: 0; aspect-ratio: 1; overflow: hidden; }
+.hero-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
 .hero-photo .photo { object-position: 50% 58%; }
+@media (max-width: 899px) {
+  .hero-card { gap: 24px; padding: 40px 34px 34px; }
+  .hero h1 { font-size: clamp(22px,6.2vw,40px); }
+  .hero-foot { gap: 18px; margin-top: 22px; }
+  .hero-foot > .caption { font-size: 14px; }
+  .hero-actions { gap: 14px; font-size: 14px; }
+  .hero-actions .btn { height: 38px; padding: 0 16px; font-size: 14px; }
+}
 
 /* ---------- I. About ---------- */
 .about-grid { display: grid; gap: 30px; }
 .about-photo { width: min(62%, 240px); margin: 30px 0 0; aspect-ratio: 3 / 4; overflow: hidden; }
 .prose p { margin: 0 0 18px; }
 .prose .text-link { margin-top: 6px; }
+@media (max-width: 899px) { .prose .text-link { font-size: 14px; } }
 
 /* ---------- Pull quote ---------- */
 .quote { padding-top: 96px; padding-bottom: 96px; }
@@ -159,19 +180,27 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 
 /* ---------- I. Start here: cards that turn over ---------- */
 .start-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 34px; }
-.flips { display: grid; gap: 14px; }
+.flips { display: grid; gap: 10px; }
 .flip { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
 .flip-inner { display: grid; transform-style: preserve-3d; transition: transform .9s var(--ease-out); }
 .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
 .flip-face {
-  grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-  min-height: 230px; padding: 26px; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  min-height: 112px; padding: 16px 18px; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .flip-front { background: var(--grey); background-image: var(--paper); background-blend-mode: multiply; }
 .flip-back { background: var(--olive); color: var(--white); transform: rotateY(180deg); justify-content: center; }
-.flip-q { font: 500 clamp(26px,7vw,32px)/1.12 var(--display); letter-spacing: -.02em; }
-.flip-a { font: 400 17px/1.55 var(--sans); }
-.flip-hint { align-self: flex-end; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--white); font: 400 20px/1 var(--sans); transition: rotate .6s var(--ease-out); }
+/* Front: question centred top to bottom, numeral pinned top-left, turn icon bottom-right */
+.flip-front { position: relative; justify-content: center; }
+.flip-front .num { position: absolute; top: 16px; left: 18px; }
+.flip-front .flip-hint { position: absolute; right: 14px; bottom: 14px; }
+.flip-face { min-height: 136px; }
+.flip-q { font: 500 clamp(18px,4.8vw,21px)/1.12 var(--display); letter-spacing: -.02em; }
+.flip-face { border-radius: 28px; }
+.flip-front { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 16px 32px -26px rgba(64,66,34,.5); }
+@supports (corner-shape: squircle) { .flip-face { border-radius: 46px; corner-shape: squircle; } }
+.flip-a { font: 400 15px/1.45 var(--sans); }
+.flip-hint { align-self: flex-end; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); font: 400 21px/1 var(--sans); transition: rotate .6s var(--ease-out); }
 .flip:hover .flip-hint { rotate: 180deg; }
 .flip .num { color: var(--red); font: italic 400 20px/1 var(--sans); }
 
@@ -190,6 +219,10 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 .seg small { font: italic 400 13px/1.2 var(--sans); opacity: .8; }
 .seg:hover { background: rgba(255,255,255,.55); }
 .seg[aria-pressed="true"] { background: var(--olive); color: var(--white); }
+/* Corners match the flip cards in Start here */
+.segmented { border-radius: 28px; }
+.seg { border-radius: 22px; }
+@supports (corner-shape: squircle) { .segmented { border-radius: 46px; corner-shape: squircle; } .seg { border-radius: 40px; corner-shape: squircle; } }
 .price-note { opacity: .8; }
 
 .pace-q { margin-bottom: 14px; }
@@ -220,6 +253,9 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 .class-card[aria-pressed="true"] .num { opacity: 0; }
 .class-card[aria-pressed="true"] .class-need { background: var(--red); color: var(--white); }
 .class-cards.has-pick .class-card:not([aria-pressed="true"]) { opacity: .55; }
+/* Corners match the flip cards in Start here */
+.class-card { border-radius: 28px; }
+@supports (corner-shape: squircle) { .class-card { border-radius: 46px; corner-shape: squircle; } }
 
 .pace-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
 .pace-summary { max-width: 520px; }
@@ -244,7 +280,10 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 .contact-list a { display: grid; gap: 4px; text-decoration: none; }
 .contact-list .caption { opacity: .75; }
 .contact-list strong { color: var(--grey); font: 500 clamp(24px,6.4vw,36px)/1.15 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; transition: color .25s ease; }
-.contact-list a:hover strong { color: var(--white); }
+.contact-list a:hover strong { color: var(--grey); }
+.contact-list strong { color: var(--white) !important; }
+.contact-list a:hover strong { color: var(--grey) !important; }
+.contact-list .caption { opacity: 1; }
 .contact-list strong { font-size: clamp(17px,5.4vw,36px); }
 .contact-list .contact-email { white-space: nowrap; overflow-wrap: normal; }
 .contact-list strong { font-family: var(--sans); letter-spacing: -.01em; font-size: clamp(16px,5vw,32px); }
@@ -260,6 +299,8 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary span { flex: none; color: var(--olive); font: italic 400 28px/1 var(--sans); transition: rotate .55s var(--ease-out); }
 .faq-list details[open]:not([data-state="closing"]) summary span { rotate: 45deg; }
+.faq-list summary { align-items: center; }
+.faq-list summary span { display: grid; place-items: center; width: 40px; height: 40px; margin: -8px 12px -8px 0; }
 .faq-list details p { margin: 0; padding: 0 0 18px; }
 .faq-list details a { color: var(--red); }
 
@@ -317,7 +358,9 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
   .class-cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
   .class-card { padding: 30px; }
   .flips { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-  .flip-face { min-height: 300px; padding: 32px; }
+  .flip-face { min-height: 164px; padding: 20px; }
+  .flip-front .num { top: 20px; left: 20px; }
+  .flip-front .flip-hint { right: 16px; bottom: 16px; }
   .faq-grid { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 7vw; }
   .foot { padding-top: 48px; padding-bottom: 48px; }
   .foot-note { display: block; }
@@ -361,4 +404,63 @@ body:not(.menu-open) .bar.on-dark .bar-nav a:hover { color: var(--grey); backgro
   .flip.is-flipped .flip-inner { transform: none; }
   .flip.is-flipped .flip-front { opacity: 0; }
   .flip:not(.is-flipped) .flip-back { opacity: 0; }
+}
+
+/* ==========================================================
+   Extra motion (phone and desktop)
+   Off for visitors who ask for reduced motion (see the end of this block).
+   ========================================================== */
+
+/* Hero card settles in on load */
+@keyframes card-in { from { opacity: 0; translate: 0 30px; scale: .985; } }
+.motion .hero-card { animation: card-in 1.2s var(--ease-out) .05s backwards; }
+
+/* Photos drift a little slower than the page; script.js sets their translate.
+   The extra scale gives them room to move without showing an edge.
+   Only once a photo has appeared, so it doesn't stop the photo from being noticed on screen. */
+.motion :is(.hero-photo, .about-photo, .ritual-photo) .photo.is-visible { scale: 1.12; will-change: translate; }
+@keyframes rv-settle-drift { from { scale: 1.2; } }
+.motion :is(.about-photo, .ritual-photo) .photo.is-visible { animation: rv-clip 1.5s var(--ease-out) var(--delay, 0ms) backwards, rv-settle-drift 2.4s var(--ease-out) var(--delay, 0ms) backwards; }
+
+/* The hero photo breathes: a very slow zoom in and out */
+@keyframes photo-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
+.motion .hero-photo .photo.is-visible { animation: rv-clip 1.5s var(--ease-out) var(--delay, 0ms) backwards, rv-settle-drift 2.4s var(--ease-out) var(--delay, 0ms) backwards, photo-breathe 9s ease-in-out 2.6s infinite alternate; }
+
+/* Start here: each card peeks once, so it is clear they turn over */
+@keyframes peek { 0% { transform: rotateY(0); } 38% { transform: rotateY(-22deg); } 70% { transform: rotateY(6deg); } 100% { transform: rotateY(0); } }
+.flip.peek:not(.is-flipped) .flip-inner { animation: peek 1.2s var(--ease-out) var(--peek-delay, 0ms) both; }
+.flip:active .flip-inner { scale: .98; }
+
+/* Price switch: one highlight slides between the two options */
+.segmented { position: relative; isolation: isolate; }
+.segmented::before {
+  content: ""; position: absolute; z-index: -1; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px);
+  border-radius: 22px; background: var(--olive); transition: translate .6s var(--ease-out);
+}
+@supports (corner-shape: squircle) { .segmented::before { border-radius: 40px; corner-shape: squircle; } }
+.segmented[data-active="group"]::before { translate: calc(100% + 6px) 0; }
+.seg[aria-pressed="true"] { background: transparent; color: var(--white); }
+.seg { transition: color .45s ease, background-color .3s ease; }
+.seg[aria-pressed="true"]:hover { background: transparent; }
+.seg b { display: inline-block; transition: scale .5s var(--ease-out); }
+.seg[aria-pressed="true"] b { scale: 1.06; }
+
+/* Chosen class lifts a little */
+.class-card { transition: border-color .35s ease, opacity .45s ease, box-shadow .5s ease, scale .5s var(--ease-out), translate .5s var(--ease-out); }
+.class-card[aria-pressed="true"] { translate: 0 -6px; }
+.class-card[aria-pressed="true"]::after { animation: tick-pop .6s var(--ease-out); }
+@keyframes tick-pop { 0% { scale: 0; rotate: -40deg; } 60% { scale: 1.2; } 100% { scale: 1; rotate: 0deg; } }
+
+/* Main booking button: a soft halo every few seconds */
+.join .btn { position: relative; }
+.join .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: halo 3.2s ease-out 1.6s infinite; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(141,30,22,.38); } 70%, 100% { box-shadow: 0 0 0 20px rgba(141,30,22,0); } }
+
+/* Buttons and links press in slightly on tap */
+.btn:active, .text-link:active, .seg:active { scale: .97; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion .hero-card, .flip.peek .flip-inner, .join .btn::after, .class-card[aria-pressed="true"]::after { animation: none !important; }
+  .motion :is(.hero-photo, .about-photo, .ritual-photo) .photo.is-visible { scale: 1; translate: none !important; animation: none; }
+  .class-card[aria-pressed="true"] { translate: none; }
 }

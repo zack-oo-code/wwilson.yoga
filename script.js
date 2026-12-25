@@ -171,14 +171,29 @@ const classCards = document.querySelector('.class-cards');
 const paceBook = document.querySelector('.pace-book');
 const paceSummary = document.querySelector('.pace-summary');
 
+/* Prices count between $40 and $25 instead of jumping */
+function countPrice(el, target) {
+  const [, toNum, suffix] = target.match(/\$(\d+)(.*)/);
+  const from = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10) || Number(toNum);
+  const to = Number(toNum);
+  if (reducedMotion.matches || from === to) { el.textContent = target; return; }
+  const start = performance.now();
+  const duration = 650;
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = `$${Math.round(from + (to - from) * eased)}${suffix}`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function updatePace() {
   const format = PRICES[paceState.format];
+  document.querySelector('.segmented')?.setAttribute('data-active', paceState.format);
   document.querySelectorAll('.class-price').forEach((el) => {
     if (el.textContent === format.price) return;
-    el.textContent = format.price;
-    el.classList.remove('is-changing');
-    void el.offsetWidth;                    // restart the small fade
-    el.classList.add('is-changing');
+    countPrice(el, format.price);
   });
   const card = paceState.cls && document.querySelector(`.class-card[data-class="${paceState.cls}"]`);
   classCards.classList.toggle('has-pick', Boolean(card));
@@ -235,4 +250,49 @@ if (motionOn && window.matchMedia('(hover: hover) and (pointer: fine)').matches)
     });
     button.addEventListener('pointerleave', () => { button.style.translate = ''; });
   });
+}
+
+/* ---------- Photos drift slower than the page (phone and desktop) ---------- */
+const driftPhotos = [...document.querySelectorAll('.hero-photo .photo, .about-photo .photo, .ritual-photo .photo')];
+let driftQueued = false;
+function updateDrift() {
+  driftQueued = false;
+  if (!motionOn || reducedMotion.matches) return;
+  const vh = window.innerHeight;
+  driftPhotos.forEach((img) => {
+    if (!img.classList.contains('is-visible')) return;     // wait until the photo has appeared
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < -120 || r.top > vh + 120) return;
+    const progress = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // about -1 to 1 across the screen
+    const room = r.height * 0.05;                                                   // stays inside the 1.12 scale
+    img.style.translate = `0 ${(-progress * room).toFixed(1)}px`;
+  });
+}
+window.addEventListener('scroll', () => {
+  if (driftQueued) return;
+  driftQueued = true;
+  requestAnimationFrame(updateDrift);
+}, { passive: true });
+window.addEventListener('resize', updateDrift);
+driftPhotos.forEach((img) => img.addEventListener('animationstart', updateDrift));
+updateDrift();
+
+/* ---------- Start here cards peek once when they come into view ---------- */
+const flipGroup = document.querySelector('.flips');
+if (flipGroup && motionOn && 'IntersectionObserver' in window) {
+  const peekObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    peekObserver.disconnect();
+    flipGroup.querySelectorAll('.flip').forEach((card, i) => {
+      card.style.setProperty('--peek-delay', `${900 + i * 220}ms`);
+      card.classList.add('peek');
+      const done = (event) => {
+        if (event.animationName !== 'peek') return;   // ignore the card's own scroll-in animation
+        card.classList.remove('peek');
+        card.removeEventListener('animationend', done);
+      };
+      card.addEventListener('animationend', done);
+    });
+  }, { threshold: 0.6 });
+  peekObserver.observe(flipGroup);
 }
