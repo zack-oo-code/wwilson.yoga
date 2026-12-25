@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="assets/hero-yoga-class.jpg" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261225b" />
+    <link rel="stylesheet" href="styles.css?v=20261225c" />
     <script>
       // Turn on scroll animations before the first paint, unless the visitor prefers reduced motion.
       // If script.js fails to load, show everything after 2.5 s rather than leave the page blank.
@@ -32,10 +32,30 @@
         if (!('IntersectionObserver' in window)) return;
         root.classList.add('motion');
         setTimeout(function () { if (!window.wwReveal) root.classList.remove('motion'); }, 2500);
+        // Opening logo: once per visit (a new tab shows it again; add ?intro to the address to force it).
+        var seen = false;
+        try { seen = sessionStorage.getItem('ww-intro') === '1'; sessionStorage.setItem('ww-intro', '1'); } catch (e) {}
+        if (!seen || /[?&]intro\b/.test(location.search)) { root.classList.add('intro-on'); root.classList.add('intro-wait'); }
       })();
     </script>
   </head>
   <body id="top">
+    <!-- Opening: the logo is painted in brush stroke by brush stroke, then the page appears -->
+    <div class="intro" aria-hidden="true">
+      <svg class="intro-mark" viewBox="0 0 485 476" width="485" height="476" focusable="false">
+        <defs>
+          <mask id="intro-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="485" height="476">
+          <path class="ink ink-head" pathLength="1" stroke-width="78" d="M264 66 A 37 37 0 1 1 263.9 66" />
+          <path class="ink ink-arms" pathLength="1" stroke-width="44" d="M184 192 C 140 205 70 240 30 292 C 8 320 22 338 60 324 C 120 302 170 264 222 248 C 272 236 330 256 400 264 C 452 270 484 256 474 234 C 465 210 410 198 360 190 C 320 186 290 190 272 196" />
+          <path class="ink ink-body" pathLength="1" stroke-width="62" d="M240 236 C 232 300 222 360 214 410 C 210 440 208 458 207 470" />
+          <path class="ink ink-leaf" pathLength="1" stroke-width="60" d="M56 20 C 86 52 124 100 152 144" />
+          </mask>
+        </defs>
+        <image href="assets/logo.png" width="485" height="476" mask="url(#intro-ink)" />
+        <image class="intro-full" href="assets/logo.png" width="485" height="476" />
+      </svg>
+      <p class="intro-word">wwilson.yoga</p>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="bar">
@@ -63,7 +83,7 @@
         <li><a href="#connect"><i>VI</i><span>Contact</span></a></li>
         <li><a href="#faq"><i>VII</i><span>Good to know</span></a></li>
       </ol>
-      <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+      <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗&#xFE0E;</a>
     </nav>
 
     <main id="main">
@@ -75,13 +95,13 @@
             <div class="hero-foot">
               <p class="caption">A gentle invitation to move, breathe, <br />and return to what feels essential.</p>
               <p class="hero-actions">
-                <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+                <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗&#xFE0E;</a>
                 <a class="text-link" href="#start">New to yoga? Start here ↓</a>
               </p>
             </div>
           </div>
           <figure class="hero-photo">
-            <img class="photo" src="assets/hero-yoga-class.jpg" width="1350" height="1800" alt="Three people holding a warrior pose during an outdoor yoga class in the park" />
+            <img class="photo" src="assets/hero-yoga-class.jpg" srcset="assets/hero-yoga-class-640.jpg 640w, assets/hero-yoga-class-1000.jpg 1000w, assets/hero-yoga-class.jpg 1350w" sizes="(min-width: 900px) 34vw, calc(100vw - 68px)" fetchpriority="high" decoding="async" width="1350" height="1800" alt="Three people holding a warrior pose during an outdoor yoga class in the park" />
           </figure>
         </div>
       </section>
@@ -125,7 +145,7 @@
             <div class="about-side">
               <h2 id="intro-title">A journey inward, a practice of sharing outward.</h2>
               <figure class="about-photo">
-                <img class="photo" src="assets/about-me.jpg" width="360" height="480" alt="Wilson seated in a yoga practice" />
+                <img class="photo" src="assets/about-me.jpg" loading="lazy" decoding="async" width="360" height="480" alt="Wilson seated in a yoga practice" />
               </figure>
             </div>
             <div class="prose">
@@ -133,7 +153,7 @@
               <p>Through consistent practice, I came to understand that yoga is more than movement or flexibility. It is a way of reconnecting with ourselves, cultivating awareness, and finding balance between the mind and body.</p>
               <p>Driven by a desire to share this practice with others, I found my way to Yoga House, where I met my mentor, Sucharita. Under her guidance, I completed my 200-hour Yoga Teacher Training (RYT 200). Her wisdom, kindness, and unconditional love deeply shaped not only my practice, but also the person I am today.</p>
               <p>The love and light she shared with me continue to inspire my journey. Now, I hope to pass that same warmth on to others — creating a space where everyone feels welcome to slow down, reconnect, and simply be themselves.</p>
-              <a class="text-link" href="https://medium.com/@wwilson.yoga/ryt200-training-course-in-yoga-house-institute-28d8f59d7caa?sharedUserId=wwilson.yoga" target="_blank" rel="noreferrer">Read about my RYT 200 journey ↗</a>
+              <a class="text-link" href="https://medium.com/@wwilson.yoga/ryt200-training-course-in-yoga-house-institute-28d8f59d7caa?sharedUserId=wwilson.yoga" target="_blank" rel="noreferrer">Read about my RYT 200 journey ↗&#xFE0E;</a>
             </div>
           </div>
         </div>
@@ -159,24 +179,24 @@
               <span class="class-top"><span class="class-need">For better posture</span><i class="num">I</i></span>
               <span class="class-name">Alignment Yoga</span>
               <span class="class-desc">Focuses on precise posture, proper body mechanics, and injury prevention.</span>
-              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+              <span class="class-meta">60 min · In-person<span class="class-price">$40 per class</span></span>
             </button>
             <button class="class-card" type="button" data-class="relaxing" aria-pressed="false">
               <span class="class-top"><span class="class-need">For letting go of stress</span><i class="num">II</i></span>
               <span class="class-name">Relaxing Yoga</span>
               <span class="class-desc">Focuses on slow movements, deep relaxation, and stress relief.</span>
-              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+              <span class="class-meta">60 min · In-person<span class="class-price">$40 per class</span></span>
             </button>
             <button class="class-card" type="button" data-class="flow" aria-pressed="false">
               <span class="class-top"><span class="class-need">For moving with your breath</span><i class="num">III</i></span>
               <span class="class-name">Flow Yoga</span>
               <span class="class-desc">Focuses on fluid, continuous movements synchronized with the breath.</span>
-              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+              <span class="class-meta">60 min · In-person<span class="class-price">$40 per class</span></span>
             </button>
           </div>
 
           <div class="pace-cta">
-            <a class="btn btn-lg pace-book" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Book a class ↗</a>
+            <a class="btn btn-lg pace-book" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Book a class ↗&#xFE0E;</a>
             <p class="caption pace-summary" aria-live="polite">Every class is designed with beginners in mind.</p>
           </div>
         </div>
@@ -191,7 +211,7 @@
             <p class="lede">Whether we meet in my living room, your apartment, or a private gym, each practice is a soft sensory pause. Gentle music, calming scents, and small tastes are woven in to help you slow down, settle in, and feel at home in your body.</p>
           </div>
           <figure class="ritual-photo">
-            <img class="photo" src="assets/docklands-yoga-studio.jpg" width="1280" height="1707" alt="Two people practising yoga in a studio" />
+            <img class="photo" src="assets/docklands-yoga-studio.jpg" srcset="assets/docklands-yoga-studio-640.jpg 640w, assets/docklands-yoga-studio.jpg 1280w" sizes="(min-width: 700px) 360px, 72vw" loading="lazy" decoding="async" width="1280" height="1707" alt="Two people practising yoga in a studio" />
           </figure>
           <ol class="steps">
             <li><i class="num">I</i>Arrive and settle in</li>
@@ -205,9 +225,9 @@
       <section class="band band-grey join" id="join" aria-labelledby="join-title">
         <div class="wrap">
           <p class="sec-label">V · Begin here</p>
-          <h2 id="join-title">There is room<br />for you <em>here.</em></h2>
+          <h2 id="join-title">There is room<br />for you <em><span class="ink-word">here.<svg class="ink-line" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 15 C 30 11 62 8.5 98 8.5 C 140 8.5 172 11.5 202 11 C 220 10.6 231 8.6 237 7" /></svg></span></em></h2>
           <p class="caption">Currently available around Docklands: <br />at my place, at yours, or in a private gym.</p>
-          <a class="btn btn-lg" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+          <a class="btn btn-lg" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗&#xFE0E;</a>
         </div>
       </section>
 
@@ -220,9 +240,9 @@
             <p class="lede">Want to start with a quick chat about your goals or any limitations? Message me and I’ll recommend the best option.</p>
           </div>
           <div class="contact-list">
-            <a href="https://www.instagram.com/wwilson.yoga/" target="_blank" rel="noreferrer"><span class="caption">Instagram</span><strong>@wwilson.yoga ↗</strong></a>
-            <a href="mailto:wilson5202025@gmail.com"><span class="caption">Email</span><strong class="contact-email">wilson5202025@gmail.com ↗</strong></a>
-            <a href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer"><span class="caption">Booking</span><strong>Cal.com ↗</strong></a>
+            <a href="https://www.instagram.com/wwilson.yoga/" target="_blank" rel="noreferrer"><span class="caption">Instagram</span><strong>@wwilson.yoga ↗&#xFE0E;</strong></a>
+            <a href="mailto:wilson5202025@gmail.com"><span class="caption">Email</span><strong class="contact-email">wilson5202025@gmail.com ↗&#xFE0E;</strong></a>
+            <a href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer"><span class="caption">Booking</span><strong>Cal.com ↗&#xFE0E;</strong></a>
           </div>
         </div>
       </section>
@@ -268,6 +288,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=20261225b"></script>
+    <script src="script.js?v=20261225c"></script>
   </body>
 </html>
