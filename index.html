@@ -20,9 +20,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="assets/hero-yoga-class.jpg" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261221" />
+    <link rel="stylesheet" href="styles.css?v=20261225" />
     <script>
       // Turn on scroll animations before the first paint, unless the visitor prefers reduced motion.
       // If script.js fails to load, show everything after 2.5 s rather than leave the page blank.
@@ -37,167 +37,237 @@
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="wwilson.yoga home"><img class="brand-mark" src="assets/logo.png" alt="" />wwilson.yoga</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="sr-only">Open menu</span>
-      </button>
-      <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+
+    <header class="bar">
+      <a class="bar-mark" href="#top" aria-label="wwilson.yoga, back to top"><img class="bar-logo" src="assets/logo.png" alt="" />wwilson.yoga</a>
+      <nav class="bar-nav" aria-label="Sections">
+        <a href="#start">Start here</a>
         <a href="#story">About me</a>
-        <a href="#practice">Practice</a>
-        <a class="nav-booking" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet</a>
-        <a href="#faq">FAQ</a>
+        <a href="#practice">Ways to practice</a>
         <a href="#connect">Contact</a>
+        <a href="#faq">Good to know</a>
       </nav>
+      <div class="bar-end">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
     </header>
 
+    <!-- Full-screen menu, numbered like a contents page -->
+    <nav class="menu" id="menu" aria-label="Main navigation">
+      <ol>
+        <li><a href="#start"><i>I</i>Start here</a></li>
+        <li><a href="#story"><i>II</i>About me</a></li>
+        <li><a href="#practice"><i>III</i>Ways to practice</a></li>
+        <li><a href="#connect"><i>VI</i>Contact</a></li>
+        <li><a href="#faq"><i>VII</i>Good to know</a></li>
+      </ol>
+      <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+    </nav>
+
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-image" role="img" aria-label="Three people holding a warrior pose during an outdoor yoga class in the park"></div>
-        <div class="hero-copy">
-          <h1 id="hero-title">Unwind the Mind<br /><em>Unclench</em> the Body</h1>
-          <p class="hero-intro">A gentle invitation to move, breathe, and return to what feels essential.</p>
-          <a class="text-link" href="#practice">Discover <span>↓</span></a>
+      <!-- Title: a cream card on sage -->
+      <section class="band band-grey hero" aria-labelledby="hero-title">
+        <div class="hero-card">
+          <div class="hero-text">
+            <h1 id="hero-title">Unwind the Mind<br /><em>Unclench</em> the Body</h1>
+            <div class="hero-foot">
+              <p class="caption">A gentle invitation to move, breathe, <br />and return to what feels essential.</p>
+              <p class="hero-actions">
+                <a class="btn" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+                <a class="text-link" href="#start">New to yoga? Start here ↓</a>
+              </p>
+            </div>
+          </div>
+          <figure class="hero-photo">
+            <img class="photo" src="assets/hero-yoga-class.jpg" width="1350" height="1800" alt="Three people holding a warrior pose during an outdoor yoga class in the park" />
+          </figure>
         </div>
       </section>
 
-      <section class="intro" id="story" aria-labelledby="intro-title">
-        <div class="section-meta">
-          <p class="section-label">01 / About me</p>
-        </div>
-        <div class="intro-content">
-          <div class="intro-heading">
-            <h2 id="intro-title">A journey inward, a practice of sharing outward.</h2>
-            <a class="about-link" href="https://medium.com/@wwilson.yoga/ryt200-training-course-in-yoga-house-institute-28d8f59d7caa?sharedUserId=wwilson.yoga" target="_blank" rel="noreferrer">RYT 200 journey <span>↗</span></a>
-            <img class="about-photo about-photo-desktop" src="assets/about-me.jpg" alt="Wilson seated in a yoga practice" />
+      <!-- I. Start here: first-timer questions as cards you turn over -->
+      <section class="band band-white start" id="start" aria-labelledby="start-title">
+        <div class="wrap">
+          <p class="sec-label">I · Start here</p>
+          <div class="start-head">
+            <h2 id="start-title">New to yoga?</h2>
+            <p class="caption">Tap a card to turn it over.</p>
           </div>
-          <div class="intro-note">
-            <p>My yoga journey began after college, practising alongside my parents. What started as a simple way to stay active gradually became something far more meaningful — a journey of self-discovery, connection, and inner growth.</p>
-            <p>Through consistent practice, I came to understand that yoga is more than movement or flexibility. It is a way of reconnecting with ourselves, cultivating awareness, and finding balance between the mind and body.</p>
-            <p>Driven by a desire to share this practice with others, I found my way to Yoga House, where I met my mentor, Sucharita. Under her guidance, I completed my 200-hour Yoga Teacher Training (RYT 200). Her wisdom, kindness, and unconditional love deeply shaped not only my practice, but also the person I am today.</p>
-            <p>The love and light she shared with me continue to inspire my journey. Now, I hope to pass that same warmth on to others — creating a space where everyone feels welcome to slow down, reconnect, and simply be themselves.</p>
-          </div>
-          <img class="about-photo about-photo-mobile" src="assets/about-me.jpg" alt="" />
-        </div>
-      </section>
-
-      <section class="practice" id="practice" aria-labelledby="practice-title">
-        <div class="practice-heading">
-          <p class="section-label">02 / Ways to practice</p>
-          <h2 id="practice-title">Choose your own pace.</h2>
-        </div>
-        <div class="offerings">
-          <article class="offering">
-            <p class="offering-number">01</p>
-            <h3>Alignment Yoga</h3>
-            <p>Focuses on precise posture, proper body mechanics, and injury prevention.</p>
-            <span class="offering-detail">60 min • In-person</span>
-          </article>
-          <article class="offering">
-            <p class="offering-number">02</p>
-            <h3>Relaxing Yoga</h3>
-            <p>Focuses on slow movements, deep relaxation, and stress relief.</p>
-            <span class="offering-detail">60 min • In-person</span>
-          </article>
-          <article class="offering">
-            <p class="offering-number">03</p>
-            <h3>Flow Yoga</h3>
-            <p>Focuses on fluid, continuous movements synchronized with the breath.</p>
-            <span class="offering-detail">60 min • In-person</span>
-          </article>
-        </div>
-        <div class="pricing" aria-label="Pricing">
-          <div class="price">
-            <p class="price-format">1:1 · Private</p>
-            <p class="price-amount">$40 <span>AUD per class</span></p>
-          </div>
-          <div class="price">
-            <p class="price-format">1:3 · Small group</p>
-            <p class="price-amount">$25 <span>AUD per person</span></p>
+          <div class="flips">
+            <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><i class="num">I</i><span class="flip-q">Do I need to be flexible to start?</span><span class="flip-hint" aria-hidden="true">↻</span></span>
+                <span class="flip-face flip-back"><span class="flip-a">Not at all! Yoga is a practice to help you build flexibility and strength over time. Wherever your body is today is the perfect place to start.</span></span>
+              </span>
+            </button>
+            <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><i class="num">II</i><span class="flip-q">Is the class beginner-friendly?</span><span class="flip-hint" aria-hidden="true">↻</span></span>
+                <span class="flip-face flip-back"><span class="flip-a">Yes, absolutely. Every class is designed with beginners in mind. I will always offer options and modifications so you can practice at your own comfortable pace.</span></span>
+              </span>
+            </button>
+            <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><i class="num">III</i><span class="flip-q">What should I bring?</span><span class="flip-hint" aria-hidden="true">↻</span></span>
+                <span class="flip-face flip-back"><span class="flip-a">Please wear comfortable, stretchy clothing, and bring a water bottle. If you have your own yoga mat, please bring it along! (Note: If you don't have a mat, please let me know in advance.)</span></span>
+              </span>
+            </button>
           </div>
         </div>
       </section>
 
-      <section class="ritual" id="ritual" aria-labelledby="ritual-title">
-        <p class="section-label">03 / The ritual</p>
-        <div class="ritual-content">
+      <!-- II. About me -->
+      <section class="band band-white about" id="story" aria-labelledby="intro-title">
+        <div class="wrap">
+          <p class="sec-label">II · About me</p>
+          <div class="about-grid">
+            <div class="about-side">
+              <h2 id="intro-title">A journey inward, a practice of sharing outward.</h2>
+              <figure class="about-photo">
+                <img class="photo" src="assets/about-me.jpg" width="360" height="480" alt="Wilson seated in a yoga practice" />
+              </figure>
+            </div>
+            <div class="prose">
+              <p>My yoga journey began after college, practising alongside my parents. What started as a simple way to stay active gradually became something far more meaningful — a journey of self-discovery, connection, and inner growth.</p>
+              <p>Through consistent practice, I came to understand that yoga is more than movement or flexibility. It is a way of reconnecting with ourselves, cultivating awareness, and finding balance between the mind and body.</p>
+              <p>Driven by a desire to share this practice with others, I found my way to Yoga House, where I met my mentor, Sucharita. Under her guidance, I completed my 200-hour Yoga Teacher Training (RYT 200). Her wisdom, kindness, and unconditional love deeply shaped not only my practice, but also the person I am today.</p>
+              <p>The love and light she shared with me continue to inspire my journey. Now, I hope to pass that same warmth on to others — creating a space where everyone feels welcome to slow down, reconnect, and simply be themselves.</p>
+              <a class="text-link" href="https://medium.com/@wwilson.yoga/ryt200-training-course-in-yoga-house-institute-28d8f59d7caa?sharedUserId=wwilson.yoga" target="_blank" rel="noreferrer">Read about my RYT 200 journey ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- III. Ways to practice: pick who you practise with, then tap the class that fits -->
+      <section class="band band-grey practice" id="practice" aria-labelledby="practice-title">
+        <div class="wrap">
+          <p class="sec-label">III · Ways to practice</p>
+          <h2 class="split-title" id="practice-title"><span>Choose your</span> <span>own pace.</span></h2>
+
+          <div class="pace-format" role="group" aria-label="Private or small group">
+            <div class="segmented">
+              <button class="seg" type="button" data-format="private" aria-pressed="true"><span>Private 1:1</span><b>$40</b><small>per class</small></button>
+              <button class="seg" type="button" data-format="group" aria-pressed="false"><span>Small group of three</span><b>$25</b><small>per person</small></button>
+            </div>
+            <p class="caption price-note">All prices are in AUD.</p>
+          </div>
+
+          <p class="caption pace-q" id="class-q">What would help you most right now? Tap a class.</p>
+          <div class="class-cards" role="group" aria-labelledby="class-q">
+            <button class="class-card" type="button" data-class="alignment" aria-pressed="false">
+              <span class="class-top"><span class="class-need">For better posture</span><i class="num">I</i></span>
+              <span class="class-name">Alignment Yoga</span>
+              <span class="class-desc">Focuses on precise posture, proper body mechanics, and injury prevention.</span>
+              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+            </button>
+            <button class="class-card" type="button" data-class="relaxing" aria-pressed="false">
+              <span class="class-top"><span class="class-need">For letting go of stress</span><i class="num">II</i></span>
+              <span class="class-name">Relaxing Yoga</span>
+              <span class="class-desc">Focuses on slow movements, deep relaxation, and stress relief.</span>
+              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+            </button>
+            <button class="class-card" type="button" data-class="flow" aria-pressed="false">
+              <span class="class-top"><span class="class-need">For moving with your breath</span><i class="num">III</i></span>
+              <span class="class-name">Flow Yoga</span>
+              <span class="class-desc">Focuses on fluid, continuous movements synchronized with the breath.</span>
+              <span class="class-meta">60 min · In-person · <span class="class-price">$40 per class</span></span>
+            </button>
+          </div>
+
+          <div class="pace-cta">
+            <a class="btn btn-lg pace-book" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Book a class ↗</a>
+            <p class="caption pace-summary" aria-live="polite">Every class is designed with beginners in mind.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- IV. The ritual -->
+      <section class="band band-white ritual" id="ritual" aria-labelledby="ritual-title">
+        <div class="wrap ritual-grid">
           <div>
-          <h2 id="ritual-title">A space to connect, <br />a place to belong.</h2>
-            <p>Whether we meet in my living room, your apartment, or a private gym, each practice is a soft sensory pause. Gentle music, calming scents, and small tastes are woven in to help you slow down, settle in, and feel at home in your body.</p>
+            <p class="sec-label">IV · The ritual</p>
+            <h2 id="ritual-title">A space to connect, <br />a place to belong.</h2>
+            <p class="lede">Whether we meet in my living room, your apartment, or a private gym, each practice is a soft sensory pause. Gentle music, calming scents, and small tastes are woven in to help you slow down, settle in, and feel at home in your body.</p>
           </div>
-          <ol class="ritual-list">
-            <li><span>01</span> Arrive and settle in</li>
-            <li><span>02</span> Move with the senses</li>
-            <li><span>03</span> Leave with more room</li>
+          <figure class="ritual-photo">
+            <img class="photo" src="assets/docklands-yoga-studio.jpg" width="1280" height="1707" alt="Two people practising yoga in a studio" />
+          </figure>
+          <ol class="steps">
+            <li><i class="num">I</i>Arrive and settle in</li>
+            <li><i class="num">II</i>Move with the senses</li>
+            <li><i class="num">III</i>Leave with more room</li>
           </ol>
         </div>
       </section>
 
-      <section class="join" id="join" aria-labelledby="join-title">
-        <p class="section-label">04 / Begin here</p>
-        <h2 id="join-title">There is room<br />for you <em>here.</em></h2>
-        <p class="join-copy">Currently available around Docklands: at my place, at yours, or in a private gym.</p>
-        <a class="button" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet<span>↗</span></a>
-        <img class="join-photo" src="assets/docklands-yoga-studio.jpg" alt="Two people practising yoga in a studio" />
+      <!-- V. Begin here -->
+      <section class="band band-grey join" id="join" aria-labelledby="join-title">
+        <div class="wrap">
+          <p class="sec-label">V · Begin here</p>
+          <h2 id="join-title">There is room<br />for you <em>here.</em></h2>
+          <p class="caption">Currently available around Docklands: <br />at my place, at yours, or in a private gym.</p>
+          <a class="btn btn-lg" href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Let's meet ↗</a>
+        </div>
       </section>
 
-      <section class="instagram" id="connect" aria-labelledby="instagram-title">
-        <div>
-          <p class="section-label">05 / Follow along</p>
-          <h2 id="instagram-title">Little moments<br />from the practice.</h2>
-          <p class="follow-copy">Want to start with a quick chat about your goals or any limitations? Message me and I’ll recommend the best option.</p>
-        </div>
-        <div class="social-contact">
-          <a class="instagram-link" href="https://www.instagram.com/wwilson.yoga/" target="_blank" rel="noreferrer">
-            <span>Instagram</span>
-            <strong>@wwilson.yoga</strong>
-            <i>↗</i>
-          </a>
-          <div class="contact-detail">
-            <a class="contact-link" href="mailto:wilson5202025@gmail.com">
-              <span>Email</span>
-              <strong>wilson5202025@gmail.com</strong>
-              <i>↗</i>
-            </a>
+      <!-- VI. Follow along -->
+      <section class="band band-olive contact" id="connect" aria-labelledby="instagram-title">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="sec-label">VI · Follow along</p>
+            <h2 id="instagram-title">Little moments<br />from the practice.</h2>
+            <p class="lede">Want to start with a quick chat about your goals or any limitations? Message me and I’ll recommend the best option.</p>
+          </div>
+          <div class="contact-list">
+            <a href="https://www.instagram.com/wwilson.yoga/" target="_blank" rel="noreferrer"><span class="caption">Instagram</span><strong>@wwilson.yoga ↗</strong></a>
+            <a href="mailto:wilson5202025@gmail.com"><span class="caption">Email</span><strong class="contact-email">wilson5202025@gmail.com ↗</strong></a>
+            <a href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer"><span class="caption">Booking</span><strong>Cal.com ↗</strong></a>
           </div>
         </div>
       </section>
 
-      <section class="faq" id="faq" aria-labelledby="faq-title">
-        <div class="faq-heading">
-          <p class="section-label">06 / Good to know</p>
-          <h2 id="faq-title">Frequently Asked<br />Questions</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Do I need to be flexible to start?<span>+</span></summary>
-            <p>Not at all! Yoga is a practice to help you build flexibility and strength over time. Wherever your body is today is the perfect place to start.</p>
-          </details>
-          <details>
-            <summary>Is the class beginner-friendly?<span>+</span></summary>
-            <p>Yes, absolutely. Every class is designed with beginners in mind. I will always offer options and modifications so you can practice at your own comfortable pace.</p>
-          </details>
-          <details>
-            <summary>What should I bring?<span>+</span></summary>
-            <p>Please wear comfortable, stretchy clothing, and bring a water bottle. If you have your own yoga mat, please bring it along! (Note: If you don't have a mat, please let me know in advance.)</p>
-          </details>
-          <details>
-            <summary>What is your cancellation policy?<span>+</span></summary>
-            <p>If you need to cancel or reschedule, please let me know at least 24 hours before our session. Cancellations made within 24 hours will incur the full class fee. Thank you for respecting my time!</p>
-          </details>
-          <details>
-            <summary>How do I book and pay?<span>+</span></summary>
-            <p>Pick a time on <a href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Cal.com</a>. Your spot is confirmed as soon as you book, and I will reach out via SMS / email to send through the payment details (PayID or bank transfer).</p>
-          </details>
+      <!-- VII. Good to know -->
+      <section class="band band-white faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <div>
+            <p class="sec-label">VII · Good to know</p>
+            <h2 id="faq-title">Frequently Asked<br />Questions</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Do I need to be flexible to start?<span aria-hidden="true">+</span></summary>
+              <p>Not at all! Yoga is a practice to help you build flexibility and strength over time. Wherever your body is today is the perfect place to start.</p>
+            </details>
+            <details>
+              <summary>Is the class beginner-friendly?<span aria-hidden="true">+</span></summary>
+              <p>Yes, absolutely. Every class is designed with beginners in mind. I will always offer options and modifications so you can practice at your own comfortable pace.</p>
+            </details>
+            <details>
+              <summary>What should I bring?<span aria-hidden="true">+</span></summary>
+              <p>Please wear comfortable, stretchy clothing, and bring a water bottle. If you have your own yoga mat, please bring it along! (Note: If you don't have a mat, please let me know in advance.)</p>
+            </details>
+            <details>
+              <summary>What is your cancellation policy?<span aria-hidden="true">+</span></summary>
+              <p>If you need to cancel or reschedule, please let me know at least 24 hours before our session. Cancellations made within 24 hours will incur the full class fee. Thank you for respecting my time!</p>
+            </details>
+            <details>
+              <summary>How do I book and pay?<span aria-hidden="true">+</span></summary>
+              <p>Pick a time on <a href="https://cal.com/wwilson.yoga/wwilson.yoga" target="_blank" rel="noreferrer">Cal.com</a>. Your spot is confirmed as soon as you book, and I will reach out via SMS / email to send through the payment details (PayID or bank transfer).</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <a class="wordmark" href="#top">wwilson.yoga</a>
-      <p>© <span id="year"></span> wwilson.yoga. Made with presence.</p>
-      <a href="#top">Back to top ↑</a>
+    <footer class="band band-olive foot">
+      <div class="wrap foot-row">
+        <p class="caption">© <span id="year">2026</span> wwilson.yoga. All rights reserved.</p>
+        <p class="caption foot-note">Made with presence.</p>
+        <a class="foot-mark" href="#top">wwilson.yoga</a>
+      </div>
     </footer>
-  <script src="script.js?v=20261221"></script>
+
+    <script src="script.js?v=20261225"></script>
   </body>
 </html>

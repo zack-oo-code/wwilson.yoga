@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No build step: edit a file, commit it, and Pages
 ```
 index.html                         Page content, links and share-preview tags
 styles.css                         All styling (base styles first, then desktop-only, then mobile)
-script.js                          Mobile menu, scroll animations, FAQ open/close, back-to-top, footer year
+script.js                          Menu, scroll animations, flip cards, price switch and class cards, FAQ open/close, footer year
 assets/hero-yoga-class.jpg         Top photo (1350×1800)
 assets/about-me.jpg                About me photo
 assets/docklands-yoga-studio.jpg   "Begin here" photo
@@ -30,10 +30,24 @@ assets/apple-touch-icon.png        Icon when saved to an iPhone home screen
 
 `index.html` loads `styles.css?v=…` and `script.js?v=…`. After editing either file, change that version in `index.html` so returning visitors don't get the old cached version.
 
+## Brand
+
+- Colours live at the top of `styles.css`: red `#8d1e16`, light grey `#d7d6d4`, white `#ffffff`, olive `#404222`.
+- Headings use Ogg, everything else PP Mori (see Typography below for the stand-ins).
+
+## Changing prices
+
+Prices appear in three places; change all three together:
+
+1. The two switch buttons in `index.html` (`$40` / `$25` inside the "Ways to practice" section).
+2. The text inside each `<span class="class-price">` in `index.html` (what shows before anyone taps the switch).
+3. `PRICES` near the "Ways to practice" part of `script.js` (what the switch writes onto the cards and the booking summary).
+
 ## Animations
 
-- As you scroll, headings rise word by word, photos unfold from the bottom, divider lines draw in from the left, and everything else fades up. Items that arrive together come in one after another.
-- The list of what animates is kept in two places that must match: the "Hidden until revealed" rules in `styles.css` and `REVEAL` at the top of the scroll-reveal part of `script.js`. To animate something new, add its selector to both.
+- As you scroll, headings rise word by word, photos unfold from the bottom, and everything else fades up. Items that arrive together come in one after another.
+- "New to yoga?" cards turn over when tapped; the class cards highlight when tapped and update the booking button.
+- The list of what animates is kept in two places that must match: the first rules under "Scroll reveals" in `styles.css` and `REVEAL` at the top of the scroll-reveal part of `script.js`. To animate something new, add its selector to both.
 - Visitors whose device is set to reduce motion see the page without animation.
 - If `script.js` ever fails to load, the page shows everything after 2.5 seconds, so it is never left blank.
 
@@ -43,11 +57,11 @@ The `og:` tags in `index.html` control the title, text and picture that appear w
 
 ## Typography
 
-The page uses Playfair Display, DM Sans and DM Mono from Google Fonts. To use licensed **Ogg** and **PP Mori** files instead:
+Until the brand fonts are added, the page shows Playfair Display (for Ogg) and DM Sans (for PP Mori) from Google Fonts. To use licensed **Ogg** and **PP Mori** files instead:
 
 1. Create a `fonts/` folder at the project root.
 2. Add `Ogg-Regular.woff2` and `PPMori-Regular.woff2`.
-3. Uncomment the two `@font-face` lines at the top of `styles.css`.
+3. Uncomment the `@font-face` lines at the top of `styles.css`.
 
 Only commit font files if the licence allows web use.
 

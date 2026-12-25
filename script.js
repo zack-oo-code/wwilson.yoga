@@ -1,85 +1,38 @@
-const menuButton = document.querySelector('.menu-toggle');
-const menu = document.querySelector('.site-nav');
-const header = document.querySelector('.site-header');
-let menuCloseTimer;
-
-function setMenuState(isOpen) {
-  window.clearTimeout(menuCloseTimer);
-  menu?.classList.toggle('open', isOpen);
-  header?.classList.toggle('menu-open', isOpen);
-  menuButton?.setAttribute('aria-expanded', String(isOpen));
-  const menuLabel = menuButton?.querySelector('.sr-only');
-  if (menuLabel) menuLabel.textContent = isOpen ? 'Close menu' : 'Open menu';
-
-  if (isOpen) {
-    document.body.classList.add('menu-open');
-    return;
-  }
-
-  // Keep the page locked until the closing transition has finished.
-  menuCloseTimer = window.setTimeout(() => {
-    document.body.classList.remove('menu-open');
-  }, 280);
-}
-
-menuButton?.addEventListener('click', () => {
-  setMenuState(!menu?.classList.contains('open'));
-});
-
-function scrollToTop(event) {
-  event.preventDefault();
-
-  // `document.scrollingElement` is more reliable than window scrolling on
-  // mobile Safari. Keeping the #top destination also provides a no-script
-  // fallback for the footer link.
-  const scrollRoot = document.scrollingElement || document.documentElement;
-  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  scrollRoot.scrollTo({ top: 0, left: 0, behavior });
-  window.scrollTo({ top: 0, left: 0, behavior });
-  history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-}
-
-document.querySelectorAll('a[href="#top"]').forEach((link) => {
-  link.addEventListener('click', scrollToTop);
-});
-
-menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
-  const destination = link.getAttribute('href');
-
-  // On mobile, the full-screen menu temporarily locks page scrolling while it
-  // dissolves away. Handle in-page links after that transition so the target
-  // section is never left behind the fixed navigation bar.
-  if (destination?.startsWith('#')) {
-    event.preventDefault();
-    const target = document.querySelector(destination);
-    setMenuState(false);
-
-    window.setTimeout(() => {
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', destination);
-    }, 300);
-    return;
-  }
-
-  setMenuState(false);
-}));
-
-document.querySelector('#year').textContent = new Date().getFullYear();
-
 const root = document.documentElement;
 const motionOn = root.classList.contains('motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 window.wwReveal = true;
 
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
+
+/* ---------- Menu ---------- */
+const menuButton = document.querySelector('.menu-button');
+const menu = document.querySelector('#menu');
+
+function setMenu(open) {
+  if (!menuButton || !menu) return;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
+  menu.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+}
+
+menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu?.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+
 /* ---------- Scroll reveals ----------
-   The selectors match the hidden states in styles.css. */
+   Keep these selectors in step with the "Scroll reveals" rules in styles.css. */
 const REVEAL = {
-  up: '.section-label, .hero-intro, .hero .text-link, .intro-heading .about-link, .intro-note p, '
-    + '.offering, .price, .ritual-content > div > p, .ritual-list li, .join-copy, .join .button, '
-    + '.follow-copy, .instagram-link, .contact-detail, .faq details',
-  image: '.hero-image, .about-photo, .join-photo',
-  rule: '.offerings, .ritual-list, .faq-list, .offering, .ritual-list li, .faq details',
-  words: '.hero h1, .intro h2, .practice h2, .ritual h2, .join h2, .instagram h2, .faq h2',
+  up: '.sec-label, .hero-foot > .caption, .hero-actions, .start-head > .caption, .flip, .lede, .pace-format, .pace-q, .class-card, .pace-cta, .prose p, .prose .text-link, .steps li, .join .wrap > .caption, .join .btn, .contact-list a, .faq-list details',
+  image: '.photo',
+  words: '.hero h1, .band h2, .quote-text',
 };
 
 // Wrap each word of a heading so it can rise from behind its own mask.
@@ -119,24 +72,25 @@ function splitWords(heading) {
 
 if (motionOn) {
   const targets = new Set();
+  const mark = (selector, className) => document.querySelectorAll(selector).forEach((el) => {
+    if (className) el.classList.add(className);
+    targets.add(el);
+  });
   document.querySelectorAll(REVEAL.words).forEach((el) => { splitWords(el); targets.add(el); });
-  document.querySelectorAll(REVEAL.up).forEach((el) => { el.classList.add('rv-up'); targets.add(el); });
-  document.querySelectorAll(REVEAL.image).forEach((el) => { el.classList.add('rv-image'); targets.add(el); });
-  document.querySelectorAll(REVEAL.rule).forEach((el) => { el.classList.add('rv-rule'); targets.add(el); });
+  mark(REVEAL.up, 'rv-up');
+  mark(REVEAL.image, 'rv-image');
 
-  const STEP = 110;      // gap between items that arrive together
-  const MAX_STEPS = 7;
+  const STEP = 90;        // gap between items that arrive together
+  const MAX_STEPS = 9;
   let firstBatch = true;
-
   const byPageOrder = (a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 
-  const reveal = (elements, startDelay = 0) => {
+  const reveal = (elements, startDelay) => {
     let delay = startDelay;
     elements.sort(byPageOrder).forEach((el, i) => {
       el.style.setProperty('--delay', `${delay}ms`);
       el.classList.add('is-visible');
-      // The opening screen unfolds more slowly than the rest of the page.
-      if (i < MAX_STEPS) delay += el.closest('.hero') ? 240 : STEP;
+      if (i < MAX_STEPS) delay += el.closest('.hero') ? 150 : STEP;
     });
   };
 
@@ -144,46 +98,19 @@ if (motionOn) {
     const arriving = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
     arriving.forEach((el) => observer.unobserve(el));
     if (!arriving.length) return;
-    // Give the very first screen a moment to settle before it starts moving.
-    reveal(arriving, firstBatch ? 180 : 0);
+    reveal(arriving, firstBatch ? 250 : 0);   // let the first screen settle before it moves
     firstBatch = false;
-  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
   // Anything already scrolled past (e.g. after a reload halfway down) just appears.
-  const alreadyPassed = [];
   targets.forEach((el) => {
-    if (el.getBoundingClientRect().bottom < 0) alreadyPassed.push(el);
+    if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-visible');
     else observer.observe(el);
   });
-  alreadyPassed.forEach((el) => el.classList.add('is-visible'));
 }
-
-/* ---------- Hero photo drifts a little slower than the page (desktop) ---------- */
-const heroImage = document.querySelector('.hero-image');
-const wideScreen = window.matchMedia('(min-width: 761px)');
-let parallaxQueued = false;
-
-function updateParallax() {
-  parallaxQueued = false;
-  if (!heroImage) return;
-  if (!motionOn || reducedMotion.matches || !wideScreen.matches) {
-    heroImage.style.translate = '';
-    return;
-  }
-  const offset = Math.min(window.scrollY, window.innerHeight) * 0.14;
-  heroImage.style.translate = `0 ${offset.toFixed(1)}px`;
-}
-
-window.addEventListener('scroll', () => {
-  if (parallaxQueued) return;
-  parallaxQueued = true;
-  requestAnimationFrame(updateParallax);
-}, { passive: true });
-wideScreen.addEventListener?.('change', updateParallax);
-updateParallax();
 
 /* ---------- FAQ answers glide open and closed ---------- */
-document.querySelectorAll('.faq details').forEach((item) => {
+document.querySelectorAll('.faq-list details').forEach((item) => {
   const summary = item.querySelector('summary');
   const answer = item.querySelector('p');
   let animation = null;
@@ -209,12 +136,12 @@ document.querySelectorAll('.faq details').forEach((item) => {
 
     animation = item.animate(
       { height: [`${from}px`, `${to}px`] },
-      { duration: opening ? 650 : 480, easing: 'cubic-bezier(.16,1,.3,1)' },
+      { duration: opening ? 620 : 460, easing: 'cubic-bezier(.16,1,.3,1)' },
     );
     if (opening && answer) {
       answer.animate(
-        [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 700, delay: 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' },
+        [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 650, delay: 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' },
       );
     }
     animation.onfinish = () => {
@@ -225,3 +152,87 @@ document.querySelectorAll('.faq details').forEach((item) => {
     };
   });
 });
+
+/* ---------- Start here: cards that turn over ---------- */
+document.querySelectorAll('.flip').forEach((card) => {
+  card.addEventListener('click', () => {
+    const flipped = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', String(flipped));
+  });
+});
+
+/* ---------- Ways to practice: price switch + class cards ---------- */
+const PRICES = {
+  private: { label: 'Private 1:1', price: '$40 per class' },
+  group: { label: 'Small group of three', price: '$25 per person' },
+};
+const paceState = { format: 'private', cls: null };
+const classCards = document.querySelector('.class-cards');
+const paceBook = document.querySelector('.pace-book');
+const paceSummary = document.querySelector('.pace-summary');
+
+function updatePace() {
+  const format = PRICES[paceState.format];
+  document.querySelectorAll('.class-price').forEach((el) => {
+    if (el.textContent === format.price) return;
+    el.textContent = format.price;
+    el.classList.remove('is-changing');
+    void el.offsetWidth;                    // restart the small fade
+    el.classList.add('is-changing');
+  });
+  const card = paceState.cls && document.querySelector(`.class-card[data-class="${paceState.cls}"]`);
+  classCards.classList.toggle('has-pick', Boolean(card));
+  if (card) {
+    const name = card.querySelector('.class-name').textContent;
+    paceBook.textContent = `Book ${name} ↗`;
+    paceSummary.textContent = `${name} · ${format.label} · 60 min · ${format.price} (AUD)`;
+  } else {
+    paceBook.textContent = 'Book a class ↗';
+    paceSummary.textContent = 'Every class is designed with beginners in mind.';
+  }
+}
+
+document.querySelectorAll('.seg').forEach((seg) => {
+  seg.addEventListener('click', () => {
+    paceState.format = seg.dataset.format;
+    document.querySelectorAll('.seg').forEach((s) => s.setAttribute('aria-pressed', String(s === seg)));
+    updatePace();
+  });
+});
+
+document.querySelectorAll('.class-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    paceState.cls = paceState.cls === card.dataset.class ? null : card.dataset.class;   // tap again to clear
+    document.querySelectorAll('.class-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.class === paceState.cls)));
+    updatePace();
+  });
+});
+
+/* ---------- Top bar turns white over the olive bands ---------- */
+const bar = document.querySelector('.bar');
+const darkBands = [...document.querySelectorAll('.band-olive')];
+function updateBarTone() {
+  if (!bar) return;
+  const y = bar.offsetHeight / 2;
+  const dark = darkBands.some((band) => {
+    const r = band.getBoundingClientRect();
+    return r.top <= y && r.bottom >= y;
+  });
+  bar.classList.toggle('on-dark', dark);
+}
+window.addEventListener('scroll', updateBarTone, { passive: true });
+window.addEventListener('resize', updateBarTone);
+updateBarTone();
+
+/* ---------- Buttons lean gently toward the pointer (mouse only) ---------- */
+if (motionOn && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.btn, .bar-book').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const r = button.getBoundingClientRect();
+      const x = (event.clientX - r.left - r.width / 2) * 0.18;
+      const y = (event.clientY - r.top - r.height / 2) * 0.28;
+      button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+    button.addEventListener('pointerleave', () => { button.style.translate = ''; });
+  });
+}
